@@ -13,6 +13,8 @@ This project focuses on motion feel, spatial depth, and interaction fidelity rat
 ![Cover Flow Example](public/example.png)
 
 - Supports click, drag, touch, keyboard, and horizontal wheel interactions with velocity-aware dragging and arrow-key navigation.
+- Continuous horizontal trackpad scrubbing with snap-on-settle; `scrollMode="step"` retains the classic stepped behavior.
+- A reusable `useCoverFlow` hook for custom renderers, RTL keyboard navigation, and a bounded card rendering window.
 - Driven by motion springs for weighty, responsive, and fully interruptible animations.
 - Uses hardware-accelerated CSS 3D transforms for smooth, refresh-rate-independent performance.
 - Drops cleanly into shadcn-based projects via the CLI or manual install, following the same conventions and structure.
@@ -38,6 +40,8 @@ This includes:
 - Interactive playground with presets and real-time prop controls
 - Props reference
 
+The standalone registry source and local demo are kept in sync with the free Planes component. The npm package is released separately; prefer the registry or manually copied source for the new hook and scrub mode until a new npm release is published.
+
 ## Live Demo
 
 [coverflow.ashishgogula.in](https://coverflow.ashishgogula.in)
@@ -53,6 +57,16 @@ npx shadcn add https://useplanes.com/r/cover-flow.json
 Docs and props: https://useplanes.com/components/cover-flow
 
 ## Contributing
+
+Run the regression suite against a production build:
+
+```bash
+npm ci
+npx playwright install chromium
+npm test
+```
+
+The tests exercise the interactive docs and verify that the served registry payload matches the standalone source.
 
 Please read the [contributing guide](https://github.com/ashishgogula/coverflow/blob/main/CONTRIBUTING.md)
 

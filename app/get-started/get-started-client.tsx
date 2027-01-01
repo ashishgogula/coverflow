@@ -1052,7 +1052,15 @@ export default function CoverFlowDemo() {
                         true
                       </td>
                       <td className="p-4 text-muted-foreground">
-                        Enable or disable horizontal wheel scroll snapping.
+                        Enable or disable horizontal trackpad and wheel navigation.
+                      </td>
+                    </tr>
+                    <tr className="group hover:bg-secondary/20 transition-colors">
+                      <td className="p-4 font-mono text-foreground">scrollMode</td>
+                      <td className="p-4 font-mono text-xs text-blue-500">scrub | step</td>
+                      <td className="p-4 font-mono text-xs text-muted-foreground">scrub</td>
+                      <td className="p-4 text-muted-foreground">
+                        Continuous trackpad scrubbing with snap-on-settle, or classic stepped navigation.
                       </td>
                     </tr>
                     <tr className="group hover:bg-secondary/20 transition-colors">
@@ -1066,8 +1074,7 @@ export default function CoverFlowDemo() {
                         100
                       </td>
                       <td className="p-4 text-muted-foreground">
-                        Wheel delta threshold required before snapping to next
-                        card.
+                        Wheel delta threshold for stepped navigation and notched wheels.
                       </td>
                     </tr>
                     <tr className="group hover:bg-secondary/20 transition-colors">

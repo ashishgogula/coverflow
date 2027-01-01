@@ -6,6 +6,27 @@ This project follows semantic versioning.
 
 ---
 
+## [1.2.0] - 2027-01-01
+
+### Added
+
+- Continuous trackpad scrubbing and a headless `useCoverFlow` hook, brought over from the maintained free Planes component.
+- RTL-aware keyboard, drag, and wheel input; bounded card rendering for larger collections.
+- Playground control for scrub versus step navigation.
+
+### Fixed
+
+- Render-safe reduced motion and reflection handling, non-finite drag protection when center gap is zero, and active-index clamping when items shrink.
+- Keyboard activation, visible keyboard focus, and pending scrub cancellation on a new navigation or drag.
+- Standalone registry and demo compatibility with the existing React/Tailwind setup, including self-contained audio and theme-independent reflection fade.
+
+### Compatibility
+
+- Existing component props and import path are retained. The default wheel mode is now scrub; set `scrollMode="step"` for the former detent behavior.
+- This is a source/registry release; the separately maintained npm package is not published by this change.
+
+---
+
 ## [1.1.2] - 2026-06-02
 
 ### Fixed

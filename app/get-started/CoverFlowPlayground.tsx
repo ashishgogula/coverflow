@@ -2,7 +2,11 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
-import { CoverFlow, type CoverFlowItem, type RenderImageProps } from '../../components/coverflow'
+import {
+  CoverFlow,
+  type CoverFlowItem,
+  type RenderImageProps,
+} from '../../components/coverflow'
 import Image from 'next/image'
 
 const playgroundItems: CoverFlowItem[] = [
@@ -28,6 +32,7 @@ type PlaygroundSettings = {
   enableClickToSnap: boolean
   enableScroll: boolean
   scrollThreshold: number
+  scrollMode: 'scrub' | 'step'
 }
 
 type PresetKey = 'modern' | 'classic' | 'apple'
@@ -41,6 +46,7 @@ const MODERN_PRESET: PlaygroundSettings = {
   enableClickToSnap: true,
   enableScroll: true,
   scrollThreshold: 100,
+  scrollMode: 'scrub',
 }
 
 const CLASSIC_PRESET: PlaygroundSettings = {
@@ -52,6 +58,7 @@ const CLASSIC_PRESET: PlaygroundSettings = {
   enableClickToSnap: true,
   enableScroll: true,
   scrollThreshold: 100,
+  scrollMode: 'scrub',
 }
 
 const APPLE_PRESET: PlaygroundSettings = {
@@ -63,6 +70,7 @@ const APPLE_PRESET: PlaygroundSettings = {
   enableClickToSnap: true,
   enableScroll: true,
   scrollThreshold: 100,
+  scrollMode: 'scrub',
 }
 
 const PRESETS: {
@@ -174,6 +182,9 @@ export default function CoverFlowPlayground() {
   const [enableScroll, setEnableScroll] = useState(MODERN_PRESET.enableScroll)
   const [enableAudio, setEnableAudio] = useState(true)
   const [reduceMotion, setReduceMotion] = useState(false)
+  const [scrollMode, setScrollMode] = useState<
+    PlaygroundSettings['scrollMode']
+  >(MODERN_PRESET.scrollMode)
   const [scrollThreshold, setscrollThreshold] = useState(
     MODERN_PRESET.scrollThreshold,
   )
@@ -186,7 +197,8 @@ export default function CoverFlowPlayground() {
     enableReflection === settings.enableReflection &&
     enableClickToSnap === settings.enableClickToSnap &&
     enableScroll === settings.enableScroll &&
-    scrollThreshold === settings.scrollThreshold
+    scrollThreshold === settings.scrollThreshold &&
+    scrollMode === settings.scrollMode
 
   const applySettings = (settings: PlaygroundSettings) => {
     setStackSpacing(settings.stackSpacing)
@@ -197,6 +209,7 @@ export default function CoverFlowPlayground() {
     setEnableClickToSnap(settings.enableClickToSnap)
     setEnableScroll(settings.enableScroll)
     setscrollThreshold(settings.scrollThreshold)
+    setScrollMode(settings.scrollMode)
   }
 
   const activePreset: PresetKey | null =
@@ -227,11 +240,17 @@ export default function CoverFlowPlayground() {
             enableClickToSnap={enableClickToSnap}
             enableScroll={enableScroll}
             scrollThreshold={scrollThreshold}
+            scrollMode={scrollMode}
             itemHeight={250}
             itemWidth={250}
             enableAudio={enableAudio}
             reduceMotion={reduceMotion}
-            renderImage={useCallback((props: RenderImageProps) => <Image {...props} />, [])}
+            renderImage={useCallback(
+              (props: RenderImageProps) => (
+                <Image {...props} />
+              ),
+              [],
+            )}
           />
         </div>
       </div>
@@ -357,8 +376,23 @@ export default function CoverFlowPlayground() {
             onChange={setInitialIndex}
           />
 
+          <label className="flex items-center justify-between rounded-lg border border-border/50 bg-secondary/20 px-4 py-3">
+            <span className="text-sm text-muted-foreground">scrollMode</span>
+            <select
+              aria-label="scrollMode"
+              value={scrollMode}
+              onChange={(event) =>
+                setScrollMode(event.target.value === 'step' ? 'step' : 'scrub')
+              }
+              className="rounded-md border border-border bg-background px-2 py-1 text-sm"
+            >
+              <option value="scrub">Scrub</option>
+              <option value="step">Step</option>
+            </select>
+          </label>
+
           <SliderControl
-            label="scrollThreshold"
+            label="scrollThreshold (step)"
             min={30}
             max={220}
             step={5}
