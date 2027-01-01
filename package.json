@@ -1,6 +1,6 @@
 {
   "name": "coverflow",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack -H 0.0.0.0",
@@ -10,7 +10,8 @@
     "lint": "next lint",
     "registry:build": "shadcn build",
     "sync:npm": "cp registry/coverflow/coverflow.tsx ../npm-coverflow/coverflow-npm/src/index.tsx",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test": "playwright test"
   },
   "dependencies": {
     "@ashishgogula/coverflow": "^0.1.2",
@@ -29,6 +30,7 @@
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@types/node": "^20",
     "@types/react": "19.2.10",
     "@types/react-dom": "19.2.3",

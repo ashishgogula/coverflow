@@ -102,12 +102,19 @@ export type CoverFlowItem = {
 | `initialIndex` | `number` | `0` | Initially selected item index. |
 | `enableReflection` | `boolean` | `false` | Enables mirrored reflection under cards. |
 | `enableClickToSnap` | `boolean` | `true` | Clicking non-active cards snaps them to center. |
-| `enableScroll` | `boolean` | `true` | Enables horizontal wheel/trackpad snapping. |
-| `scrollThreshold` | `number` | `100` | Horizontal wheel delta required before snapping to next/prev item. |
+| `enableScroll` | `boolean` | `true` | Enables horizontal wheel/trackpad navigation. |
+| `scrollMode` | `"scrub" \| "step"` | `"scrub"` | Continuous trackpad scrubbing or classic detent navigation. |
+| `scrollThreshold` | `number` | `100` | Wheel delta required for stepped navigation or notched wheels. |
 | `className` | `string` | `undefined` | Additional classes on the root container. |
 | `onItemClick` | `(item: CoverFlowItem, index: number) => void` | `undefined` | Called when the active card is clicked. |
 | `onIndexChange` | `(index: number) => void` | `undefined` | Called whenever active index changes. |
 | `renderImage` | `(props: RenderImageProps) => ReactNode` | `undefined` | Custom image renderer. Use this to pass Next.js `<Image>` or any other optimized image component. Defaults to a plain `<img>` with lazy loading. |
+
+## Headless usage
+
+The current registry source also exports `useCoverFlow`, which exposes the active index, motion values, container props, and `goTo` for custom renderers. Import it from your installed registry component (or the standalone source). Keep the returned `containerRef` and `containerProps` on a Motion element.
+
+The standalone source and registry JSON contain the current implementation. The npm package is released separately; it may not yet include these new APIs.
 
 ## Examples
 
@@ -200,7 +207,7 @@ export type RenderImageProps = {
 ## Horizontal scroll and presets
 
 `enableScroll` responds to horizontal wheel movement (`deltaX`) and ignores pure vertical scrolling.
-If snapping feels too sensitive, increase `scrollThreshold`; if it feels too stiff, lower it.
+For the previous detent behavior, set `scrollMode="step"`. Increase `scrollThreshold` if steps feel too sensitive, or lower it if they feel too stiff. The default scrub mode follows horizontal trackpad motion and settles to a card.
 
 Useful preset values:
 
