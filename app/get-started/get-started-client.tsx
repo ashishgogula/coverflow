@@ -13,6 +13,7 @@ import {
 import { useRef, useState, useEffect } from 'react'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
+import { PlanesCard, PlanesCompactAd } from '@/components/planes-ad'
 import { motion, type Variants, AnimatePresence } from 'motion/react'
 import { cn } from '@/lib/utils'
 import { CoverFlow, CoverFlowItem } from '@/registry/coverflow/coverflow'
@@ -1169,7 +1170,7 @@ export default function CoverFlowDemo() {
             </div>
           </section>
 
-          <aside className="hidden xl:block fixed top-24 right-8 w-44 z-20">
+          <aside className="hidden xl:block fixed top-24 right-8 w-44 min-[1536px]:w-[17rem] z-20 max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain p-0.5">
             <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
               On this page
             </p>
@@ -1189,6 +1190,19 @@ export default function CoverFlowDemo() {
                 </a>
               ))}
             </nav>
+            <div className="mt-8">
+              <PlanesCard
+                href="https://useplanes.com/?utm_source=coverflow"
+                tagline="300+ interactive components you’d never have time to build yourself."
+                description="Animated React components built with Motion and Tailwind CSS v4, with taste, timing, and polish built in, installed as source in one command through the shadcn CLI."
+                className="hidden min-[1536px]:block"
+              />
+              <PlanesCompactAd
+                href="https://useplanes.com/?utm_source=coverflow"
+                tagline="300+ interactive components you’d never have time to build yourself."
+                className="min-[1536px]:hidden"
+              />
+            </div>
           </aside>
 
           <Footer />

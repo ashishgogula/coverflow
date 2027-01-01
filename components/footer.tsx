@@ -24,15 +24,6 @@ export function Footer() {
           >
             Ashish Gogula
           </a>
-          <span>· Hosted on</span>
-          <a
-            href="https://vercel.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-foreground underline underline-offset-4 font-semibold hover:underline"
-          >
-            Vercel
-          </a>
           <span>· Part of</span>
           <a
             href="https://useplanes.com/?utm_source=coverflow"
